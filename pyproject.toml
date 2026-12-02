@@ -1,18 +1,18 @@
 # pyproject.toml
 
 [build-system]
-requires      = ["setuptools>=61.0.0", "wheel"]
+requires      = ["setuptools>=77.0.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "geodpy"
-version = "1.0.4"
+version = "1.0.5"
 description = "Computes space-time geodesics given an arbitrary metric and initial conditions."
 readme = "README.md"
 authors = [{ name = "Benjamin Gauthier", email = "benjamin.gauthier@hotmail.ca" }]
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
 classifiers = [
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3.12",
 	"Programming Language :: Python :: 3",
