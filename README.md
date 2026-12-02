@@ -7,55 +7,34 @@ This code aims to simulate geodesics given an arbitrary space-time metric.
 - Calculate the norm of the velocity of a body.
 - Plot the trajectories on matplotlib in both 2D and 3D.
 
-## Installation using `pip`
-To install the package using pip, first create a virtual python environment in your working directory and activate the environment:
-```bash
-python -m venv venv
-source venv/bin/activate
-```
+## Requirements
+- Python 3.12 or newer
+- A GUI backend for `matplotlib` (e.g. PyQt5 or PyQt6) if the plots do not open on your system: `pip install PyQt6`
 
-Then, simply install the package using:
+## Installation
+
+### From PyPI
+Create and activate a virtual environment, then install the package:
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install geodpy
 ```
+This gives you the library only (classes and functions). The examples and the documentation are only available in the GitHub repository.
 
-Depending on your system, you might also need to install manually PyQt5 or PyQt6, which are needed by `matplotlib` to render the plots dynamically. **Also note that by using this method of installation, you do not get access to the hardcoded examples and the documentation**. Both of these are currently only available through the GitHub repository. The `pip` method of installation only grants you access to all the classes and functions of the library.
-
-
-## Installation using `git`
-To install the package from git, you will need to download these dependencies:
-
-- `matplotlib`
-- `sympy`
-- `scipy`
-- `numpy`
-
-Make sure these modules are correctly installed. More specifically, the package `matplotlib` might require the installation of PyQt5 or PyQt6 depending on your system. You can install these dependencies using:
-```bash
-pip install matplotlib numpy scipy sympy
-```
-
-Clone the repository and go to the main folder `geodpy`. You can use these commands:
+### From source (examples and documentation included)
+Clone the repository, create and activate a virtual environment, then install the package in editable mode. Dependencies (`numpy`, `scipy`, `sympy`, `matplotlib`) are installed automatically.
 ```bash
 git clone https://github.com/Sneaker679/geodpy
 cd geodpy
+python3 -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -e .
 ```
 
-In order to be able to import the classes and functions of this library, you will need to add the `./src` folder to your PYTHON PATH. Move to this folder using:
+### Verify the installation
 ```bash
-cd src
-```
-Then, run the following command to add it to your PYTHON PATH:
-```bash
-export PYTHONPATH="$(pwd):$PYTHONPATH"
-```
-To add the folder permanently to your PYTHON PATH, run this command instead:
-```bash
-echo 'export PYTHONPATH="$HOME'${PWD/#$HOME/}':$PYTHONPATH"' >> $HOME/.bashrc
-```
-Or, for zsh terminals, run this:
-```bash
-echo 'export PYTHONPATH="$HOME'${PWD/#$HOME/}':$PYTHONPATH"' >> $HOME/.zshrc
+python3 -c "import geodpy; print('geodpy OK')"
 ```
 
 ## Basic Usage -> Using the examples
